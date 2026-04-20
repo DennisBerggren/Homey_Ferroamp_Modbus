@@ -1,0 +1,5 @@
+{
+  "title": { "en": "Battery state of charge changed" },
+  "args": [{ "name": "device", "type": "device", "filter": "driver_id=energyhub" }],
+  "tokens": [{ "name": "soc", "type": "number", "title": { "en": "SOC %" } }]
+}

@@ -1,0 +1,5 @@
+{
+  "title": { "en": "Set battery to default mode" },
+  "hint": { "en": "Disables manual battery control, returns to automatic mode." },
+  "args": [{ "name": "device", "type": "device", "filter": "driver_id=energyhub" }]
+}

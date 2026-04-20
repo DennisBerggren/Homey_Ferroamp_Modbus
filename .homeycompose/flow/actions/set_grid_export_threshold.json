@@ -1,0 +1,8 @@
+{
+  "title": { "en": "Set grid export threshold" },
+  "hint": { "en": "Sets the maximum power the system is allowed to export to the grid. Use 0 to block all export." },
+  "args": [
+    { "name": "device", "type": "device", "filter": "driver_id=energyhub" },
+    { "name": "threshold_w", "type": "number", "placeholder": { "en": "Threshold in W (e.g. 0)" } }
+  ]
+}

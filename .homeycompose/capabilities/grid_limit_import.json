@@ -1,0 +1,9 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Limit Import Active"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

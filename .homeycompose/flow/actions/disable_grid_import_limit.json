@@ -1,0 +1,4 @@
+{
+  "title": { "en": "Disable grid import limit" },
+  "args": [{ "name": "device", "type": "device", "filter": "driver_id=energyhub" }]
+}

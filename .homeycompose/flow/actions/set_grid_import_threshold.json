@@ -1,0 +1,8 @@
+{
+  "title": { "en": "Set grid import threshold" },
+  "hint": { "en": "Sets the maximum power the system is allowed to import from the grid. Also enables import limiting." },
+  "args": [
+    { "name": "device", "type": "device", "filter": "driver_id=energyhub" },
+    { "name": "threshold_w", "type": "number", "placeholder": { "en": "Threshold in W (e.g. 5000)" } }
+  ]
+}

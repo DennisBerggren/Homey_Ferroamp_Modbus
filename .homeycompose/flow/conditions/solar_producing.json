@@ -1,0 +1,4 @@
+{
+  "title": { "en": "Solar is !{{producing|not producing}}" },
+  "args": [{ "name": "device", "type": "device", "filter": "driver_id=energyhub" }]
+}

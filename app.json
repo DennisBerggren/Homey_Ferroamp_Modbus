@@ -1,0 +1,464 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.ferroamp.modbus",
+  "version": "0.1.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Ferroamp Modbus"
+  },
+  "description": {
+    "en": "Local control and monitoring of Ferroamp EnergyHub via Modbus TCP"
+  },
+  "category": [
+    "energy"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png"
+  },
+  "author": {
+    "name": "Dennis Berggren"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "Battery state of charge changed"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "soc",
+            "type": "number",
+            "title": {
+              "en": "SOC %"
+            }
+          }
+        ],
+        "id": "battery_soc_changed"
+      },
+      {
+        "title": {
+          "en": "Inverter fault detected"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          }
+        ],
+        "id": "inverter_fault"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Battery SOC is above !{{|not above}}"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          },
+          {
+            "name": "soc",
+            "type": "number",
+            "placeholder": {
+              "en": "SOC % (e.g. 80)"
+            }
+          }
+        ],
+        "id": "battery_soc_above"
+      },
+      {
+        "title": {
+          "en": "Battery SOC is below !{{|not below}}"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          },
+          {
+            "name": "soc",
+            "type": "number",
+            "placeholder": {
+              "en": "SOC % (e.g. 20)"
+            }
+          }
+        ],
+        "id": "battery_soc_below"
+      },
+      {
+        "title": {
+          "en": "Solar is !{{producing|not producing}}"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          }
+        ],
+        "id": "solar_producing"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Disable grid export limit"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          }
+        ],
+        "id": "disable_grid_export_limit"
+      },
+      {
+        "title": {
+          "en": "Disable grid import limit"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          }
+        ],
+        "id": "disable_grid_import_limit"
+      },
+      {
+        "title": {
+          "en": "Charge battery at rate"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          },
+          {
+            "name": "power_kw",
+            "type": "number",
+            "placeholder": {
+              "en": "Power in W (e.g. 5000)"
+            }
+          }
+        ],
+        "id": "set_battery_charge"
+      },
+      {
+        "title": {
+          "en": "Discharge battery at rate"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          },
+          {
+            "name": "power_kw",
+            "type": "number",
+            "placeholder": {
+              "en": "Power in W (e.g. 5000)"
+            }
+          }
+        ],
+        "id": "set_battery_discharge"
+      },
+      {
+        "title": {
+          "en": "Set battery to default mode"
+        },
+        "hint": {
+          "en": "Disables manual battery control, returns to automatic mode."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          }
+        ],
+        "id": "set_battery_mode_default"
+      },
+      {
+        "title": {
+          "en": "Set grid export threshold"
+        },
+        "hint": {
+          "en": "Sets the maximum power the system is allowed to export to the grid. Use 0 to block all export."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          },
+          {
+            "name": "threshold_w",
+            "type": "number",
+            "placeholder": {
+              "en": "Threshold in W (e.g. 0)"
+            }
+          }
+        ],
+        "id": "set_grid_export_threshold"
+      },
+      {
+        "title": {
+          "en": "Set grid import threshold"
+        },
+        "hint": {
+          "en": "Sets the maximum power the system is allowed to import from the grid. Also enables import limiting."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=energyhub"
+          },
+          {
+            "name": "threshold_w",
+            "type": "number",
+            "placeholder": {
+              "en": "Threshold in W (e.g. 5000)"
+            }
+          }
+        ],
+        "id": "set_grid_import_threshold"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "EnergyHub"
+      },
+      "class": "other",
+      "capabilities": [
+        "measure_battery",
+        "measure_power.solar",
+        "measure_power.grid",
+        "measure_power.battery",
+        "measure_power.inverter",
+        "measure_voltage.l1",
+        "measure_voltage.l2",
+        "measure_voltage.l3",
+        "measure_frequency",
+        "battery_mode",
+        "battery_power_reference",
+        "grid_limit_import",
+        "grid_limit_export",
+        "grid_import_threshold",
+        "grid_export_threshold",
+        "alarm_generic.fault"
+      ],
+      "capabilitiesOptions": {
+        "measure_power.solar": {
+          "title": {
+            "en": "Solar Production"
+          },
+          "units": "W",
+          "decimals": 0
+        },
+        "measure_power.grid": {
+          "title": {
+            "en": "Grid Power (+ import / - export)"
+          },
+          "units": "W",
+          "decimals": 0
+        },
+        "measure_power.battery": {
+          "title": {
+            "en": "Battery Power (+ charging / - discharging)"
+          },
+          "units": "W",
+          "decimals": 0
+        },
+        "measure_power.inverter": {
+          "title": {
+            "en": "Inverter Active Power"
+          },
+          "units": "kW",
+          "decimals": 2
+        },
+        "measure_voltage.l1": {
+          "title": {
+            "en": "Grid Voltage L1"
+          },
+          "units": "V",
+          "decimals": 1
+        },
+        "measure_voltage.l2": {
+          "title": {
+            "en": "Grid Voltage L2"
+          },
+          "units": "V",
+          "decimals": 1
+        },
+        "measure_voltage.l3": {
+          "title": {
+            "en": "Grid Voltage L3"
+          },
+          "units": "V",
+          "decimals": 1
+        },
+        "measure_frequency": {
+          "title": {
+            "en": "Grid Frequency"
+          },
+          "units": "Hz",
+          "decimals": 2
+        },
+        "alarm_generic.fault": {
+          "title": {
+            "en": "Inverter Fault"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/energyhub/assets/images/small.png",
+        "large": "/drivers/energyhub/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "configure_ip",
+          "template": "login_credentials",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "id": "ip",
+          "type": "text",
+          "label": {
+            "en": "IP Address"
+          },
+          "value": ""
+        },
+        {
+          "id": "port",
+          "type": "number",
+          "label": {
+            "en": "Modbus Port"
+          },
+          "value": 502
+        },
+        {
+          "id": "poll_interval",
+          "type": "number",
+          "label": {
+            "en": "Poll interval (seconds)"
+          },
+          "value": 10,
+          "hint": {
+            "en": "How often to read data from the EnergyHub. Minimum 5 seconds."
+          }
+        },
+        {
+          "id": "slave_id",
+          "type": "number",
+          "label": {
+            "en": "Modbus Slave ID"
+          },
+          "value": 1
+        }
+      ],
+      "id": "energyhub"
+    }
+  ],
+  "capabilities": {
+    "battery_mode": {
+      "type": "boolean",
+      "title": {
+        "en": "Battery Mode (Power)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "battery_power_reference": {
+      "type": "number",
+      "title": {
+        "en": "Battery Power Reference"
+      },
+      "units": "kW",
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "grid_export_threshold": {
+      "type": "number",
+      "title": {
+        "en": "Export Threshold"
+      },
+      "units": "W",
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "grid_import_threshold": {
+      "type": "number",
+      "title": {
+        "en": "Import Threshold"
+      },
+      "units": "W",
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "grid_limit_export": {
+      "type": "boolean",
+      "title": {
+        "en": "Limit Export Active"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "grid_limit_import": {
+      "type": "boolean",
+      "title": {
+        "en": "Limit Import Active"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    }
+  }
+}

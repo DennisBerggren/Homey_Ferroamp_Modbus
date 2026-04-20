@@ -1,0 +1,9 @@
+{
+  "pair": {
+    "configure_ip": {
+      "title": "Connect to EnergyHub",
+      "username": "IP Address",
+      "password": "Modbus Port (default: 502)"
+    }
+  }
+}
